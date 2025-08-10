@@ -1,12 +1,19 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ProductGridComponent } from './product-grid/product-grid';
+import { OrderGridComponent } from './order-grid/order-grid';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [CommonModule, ProductGridComponent, OrderGridComponent],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+ 
 })
 export class App {
-  protected readonly title = signal('vijayi-assignment');
+  currentOrder: Array<{ product: string; quantity: number }> = [];
+
+  onShowOrder(order: Array<{ product: string; quantity: number }>) {
+    this.currentOrder = order;
+  }
 }

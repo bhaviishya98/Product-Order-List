@@ -1,0 +1,29 @@
+<h3 class="text-lg font-semibold mb-3">Your Order</h3>
+
+<div class="overflow-x-auto">
+  <table *ngIf="orderList.length" class="w-full border border-gray-200 rounded-lg overflow-hidden">
+    <thead class="bg-gray-100">
+      <tr>
+        <th class="px-4 py-2 text-left text-gray-700 font-medium">#</th>
+        <th class="px-4 py-2 text-left text-gray-700 font-medium">Product</th>
+        <th class="px-4 py-2 text-left text-gray-700 font-medium">Quantity</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of orderList; let i = index" class="border-t border-gray-200">
+        <td class="px-4 py-2">{{ i + 1 }}</td>
+        <td class="px-4 py-2">{{ item.product }}</td>
+        <td class="px-4 py-2">{{ item.quantity }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="mt-4">
+  <button
+    (click)="speakOrder()"
+    class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded w-full sm:w-auto"
+  >
+    What is my Order?
+  </button>
+</div>
